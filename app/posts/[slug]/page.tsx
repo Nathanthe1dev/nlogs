@@ -4,6 +4,24 @@ import { getPostContent } from "@/lib/posts";
 import { marked } from "marked";
 import sanitizeHtml from "sanitize-html";
 import { getReadingTime } from "@/lib/readingTime";
+import type { Metadata } from "next";
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = posts.find((post) => post.slug === slug);
+  if (!post) {
+    notFound();
+  }
+  return {
+    title: `${post.title} — nlogs`,
+    description: post.description,
+  };
+}
 
 export default async function PostPage({
   params,
