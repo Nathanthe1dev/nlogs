@@ -2,6 +2,13 @@ import { posts } from "./data/posts";
 import PostCard from "./components/PostCard";
 import { getPostContent } from "@/lib/posts";
 import { getReadingTime } from "@/lib/readingTime";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default async function Home() {
   const postsWithReadingTime = await Promise.all(

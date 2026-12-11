@@ -3,8 +3,11 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About — nlogs",
-  description:
+    alternates: {
+        canonical: "/about",
+    },
+    title: "About — nlogs",
+    description:
     "Meet Nathan, a CS undergrad writing about what he sees, learns, and occasionally obsesses over.",
 };
 

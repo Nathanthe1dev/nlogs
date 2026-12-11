@@ -11,6 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nlogs-alpha.vercel.app"),
   title: "nlogs — Nathan's Logs",
   description: "A personal developer journal documenting what I'm learning, building, breaking, and thinking about across software and technology.",
   openGraph: {

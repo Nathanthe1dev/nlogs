@@ -18,6 +18,9 @@ export async function generateMetadata({
     notFound();
   }
   return {
+    alternates: {
+      canonical: `/posts/${slug}`,
+    },
     title: `${post.title} — nlogs`,
     description: post.description,
   };
